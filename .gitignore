@@ -1,0 +1,34 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+web/.next/
+
+# Runtime & local databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+artifacts/
+coverage/
+htmlcov/
+.DS_Store

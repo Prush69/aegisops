@@ -1,0 +1,51 @@
+{
+  "title": "AegisOps LLMOps Gateway",
+  "uid": "aegisops-gateway",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total LLM Requests",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(aegisops_llm_requests_total)"}]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Spend (USD)",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(aegisops_llm_cost_usd_total)"}]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Cache Hits",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(aegisops_llm_cache_hits_total)"}]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Guardrail Blocks",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(aegisops_guardrail_blocks_total)"}]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "p95 Request Latency (s)",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(aegisops_llm_latency_seconds_bucket[1m])) by (le))"}]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Requests by Model & Cache Status",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8},
+      "targets": [{"expr": "sum(rate(aegisops_llm_requests_total[1m])) by (model, cache_status)"}]
+    }
+  ]
+}

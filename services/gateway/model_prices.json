@@ -1,0 +1,14 @@
+{
+  "gemini-3.5-flash-lite": {"input_per_1m": 0.10, "cached_input_per_1m": 0.01, "output_per_1m": 0.40},
+  "gemini-3.8-flash": {"input_per_1m": 0.30, "cached_input_per_1m": 0.03, "output_per_1m": 1.20},
+  "gemini-4-argon": {"input_per_1m": 2.50, "cached_input_per_1m": 0.25, "output_per_1m": 10.00},
+  "gemini-4-carbon": {"input_per_1m": 1.25, "cached_input_per_1m": 0.125, "output_per_1m": 5.00},
+  "gemini-embedding-001": {"input_per_1m": 0.02, "cached_input_per_1m": 0.02, "output_per_1m": 0.0},
+  "gemini-embedding-2": {"input_per_1m": 0.05, "cached_input_per_1m": 0.05, "output_per_1m": 0.0},
+  "gpt-4o-mini": {"input_per_1m": 0.15, "cached_input_per_1m": 0.075, "output_per_1m": 0.60},
+  "gpt-4o": {"input_per_1m": 2.50, "cached_input_per_1m": 1.25, "output_per_1m": 10.00},
+  "claude-3-5-haiku": {"input_per_1m": 0.80, "cached_input_per_1m": 0.08, "output_per_1m": 4.00},
+  "claude-3-5-sonnet": {"input_per_1m": 3.00, "cached_input_per_1m": 0.30, "output_per_1m": 15.00},
+  "bedrock-claude-sonnet": {"input_per_1m": 3.00, "cached_input_per_1m": 0.30, "output_per_1m": 15.00},
+  "_default": {"input_per_1m": 3.00, "cached_input_per_1m": 0.30, "output_per_1m": 15.00}
+}
