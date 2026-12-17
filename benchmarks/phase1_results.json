@@ -1,0 +1,14 @@
+{
+  "total_requests": 6,
+  "cache_hits": 1,
+  "cache_hit_rate": 0.1667,
+  "route_tiers": {
+    "fast": 5,
+    "balanced": 1
+  },
+  "total_cost_usd": 0.000232,
+  "frontier_baseline_cost_usd": 0.006157,
+  "cost_savings_pct": 96.23,
+  "p50_latency_ms": 6861.27,
+  "p95_latency_ms": 8604.1
+}

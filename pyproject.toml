@@ -32,6 +32,9 @@ dev = [
   "locust>=2.31.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["services*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
