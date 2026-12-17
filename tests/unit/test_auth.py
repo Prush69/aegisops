@@ -19,14 +19,15 @@ def test_password_hash_and_verify():
 
 
 def test_jwt_roundtrip_preserves_tenant_and_role():
+    secret = "unit-test-secret-at-least-32-bytes"
     token = create_access_token(
         user_id="usr_1",
         tenant_id="ten_alpha",
         role=Role.OPERATOR,
-        secret="unit-test-secret",
+        secret=secret,
         expire_minutes=60,
     )
-    claims = decode_access_token(token, secret="unit-test-secret")
+    claims = decode_access_token(token, secret=secret)
     assert claims.user_id == "usr_1"
     assert claims.tenant_id == "ten_alpha"
     assert claims.role == Role.OPERATOR

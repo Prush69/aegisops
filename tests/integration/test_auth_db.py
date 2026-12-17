@@ -7,15 +7,15 @@ from services.gateway.config import Settings
 
 
 @pytest.mark.asyncio
-async def test_register_login_mint_key_and_tenant_isolation():
+async def test_register_login_mint_key_and_tenant_isolation(tmp_path):
     db_url = os.environ.get(
         "TEST_DATABASE_URL",
-        "sqlite+aiosqlite:///./data/test_auth_db.sqlite",
+        f"sqlite+aiosqlite:///{tmp_path / 'test_auth_db.sqlite'}",
     )
     settings = Settings(
         database_url=db_url,
         redis_url=os.environ.get("TEST_REDIS_URL", "memory://"),
-        jwt_secret="integration-secret-key",
+        jwt_secret="integration-secret-key-at-least-32-bytes",
     )
     app = create_app(settings=settings)
     async with app.router.lifespan_context(app):
