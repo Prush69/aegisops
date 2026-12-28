@@ -45,6 +45,35 @@ services:
       redis:
         condition: service_healthy
 
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  agent_runtime:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "services.agent_runtime.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aegisops}:${POSTGRES_PASSWORD:-aegisops}@postgres:5432/${POSTGRES_DB:-aegisops}
+      QDRANT_URL: http://qdrant:6333
+      AEGISOPS_GATEWAY_URL: http://gateway:8000
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+
   prometheus:
     image: prom/prometheus:v2.54.1
     volumes:
@@ -71,4 +100,5 @@ services:
 volumes:
   pg_data:
   redis_data:
+  qdrant_data:
   grafana_data:
