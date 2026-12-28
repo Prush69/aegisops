@@ -1,0 +1,15 @@
+version: "1.0"
+flows:
+  enterprise_support:
+    greeting: "Hello, this is AegisOps Support. How can I help you today?"
+    barge_in_enabled: true
+    max_barge_in_flush_ms: 100
+    escalation_intents:
+      - refund_dispute
+      - compliance_breach
+      - human_agent
+    states:
+      triage:
+        next: resolve_or_escalate
+      resolve_or_escalate:
+        on_escalation: warm_handoff

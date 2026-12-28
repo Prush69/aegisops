@@ -45,6 +45,34 @@ services:
       redis:
         condition: service_healthy
 
+  voice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "services.voice.main:app", "--host", "0.0.0.0", "--port", "8003"]
+    env_file:
+      - .env
+    ports:
+      - "8003:8003"
+    depends_on:
+      agent_runtime:
+        condition: service_started
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_GATEWAY_URL: http://localhost:8000
+      NEXT_PUBLIC_AGENT_URL: http://localhost:8001
+      NEXT_PUBLIC_INGESTION_URL: http://localhost:8002
+      NEXT_PUBLIC_VOICE_WS_URL: ws://localhost:8003/ws/voice
+    ports:
+      - "3000:3000"
+    depends_on:
+      gateway:
+        condition: service_started
+
   qdrant:
     image: qdrant/qdrant:v1.12.1
     ports:
@@ -71,6 +99,34 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+
+  voice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "services.voice.main:app", "--host", "0.0.0.0", "--port", "8003"]
+    env_file:
+      - .env
+    ports:
+      - "8003:8003"
+    depends_on:
+      agent_runtime:
+        condition: service_started
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_GATEWAY_URL: http://localhost:8000
+      NEXT_PUBLIC_AGENT_URL: http://localhost:8001
+      NEXT_PUBLIC_INGESTION_URL: http://localhost:8002
+      NEXT_PUBLIC_VOICE_WS_URL: ws://localhost:8003/ws/voice
+    ports:
+      - "3000:3000"
+    depends_on:
+      gateway:
+        condition: service_started
       gateway:
         condition: service_started
 
@@ -91,6 +147,34 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+
+  voice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "services.voice.main:app", "--host", "0.0.0.0", "--port", "8003"]
+    env_file:
+      - .env
+    ports:
+      - "8003:8003"
+    depends_on:
+      agent_runtime:
+        condition: service_started
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_GATEWAY_URL: http://localhost:8000
+      NEXT_PUBLIC_AGENT_URL: http://localhost:8001
+      NEXT_PUBLIC_INGESTION_URL: http://localhost:8002
+      NEXT_PUBLIC_VOICE_WS_URL: ws://localhost:8003/ws/voice
+    ports:
+      - "3000:3000"
+    depends_on:
+      gateway:
+        condition: service_started
 
   prometheus:
     image: prom/prometheus:v2.54.1
