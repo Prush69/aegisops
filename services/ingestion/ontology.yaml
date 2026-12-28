@@ -1,0 +1,37 @@
+version: "1.0"
+tables:
+  customers:
+    rls_column: tenant_id
+    columns:
+      - id
+      - tenant_id
+      - name
+      - tier
+      - created_at
+  invoices:
+    rls_column: tenant_id
+    columns:
+      - id
+      - tenant_id
+      - customer_id
+      - amount
+      - status
+      - issued_at
+  invoice_items:
+    rls_column: tenant_id
+    columns:
+      - id
+      - tenant_id
+      - invoice_id
+      - sku
+      - quantity
+      - line_total
+joins:
+  - left: invoices
+    right: customers
+    on: "invoices.customer_id = customers.id"
+    cardinality: many_to_one
+  - left: invoices
+    right: invoice_items
+    on: "invoices.id = invoice_items.invoice_id"
+    cardinality: one_to_many

@@ -25,6 +25,10 @@ dependencies = [
   "opentelemetry-sdk>=1.25.0",
   "langgraph>=0.2.0",
   "qdrant-client>=1.11.0",
+  "sqlglot>=25.0.0",
+  "celery>=5.4.0",
+  "pillow>=10.0.0",
+  "pypdf>=4.0.0",
 ]
 
 [project.optional-dependencies]

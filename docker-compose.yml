@@ -74,6 +74,24 @@ services:
       gateway:
         condition: service_started
 
+  ingestion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "services.ingestion.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aegisops}:${POSTGRES_PASSWORD:-aegisops}@postgres:5432/${POSTGRES_DB:-aegisops}
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   prometheus:
     image: prom/prometheus:v2.54.1
     volumes:
