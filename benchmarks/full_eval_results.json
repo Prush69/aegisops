@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-28T12:54:00Z",
+  "rag_eval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.6309,
+    "abstained": false
+  },
+  "sql_policy_block_rate": 1.0,
+  "drift_detected": true,
+  "bootstrap_promotion": {
+    "baseline_mean": 0.63,
+    "candidate_mean": 0.9,
+    "delta_mean": 0.27,
+    "ci_95_low": 0.27,
+    "ci_95_high": 0.27,
+    "promote": true,
+    "rollback_digest": "rb_7bf44ffb74a82a6a"
+  }
+}

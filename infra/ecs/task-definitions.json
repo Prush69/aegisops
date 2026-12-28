@@ -1,0 +1,50 @@
+{
+  "family": "aegisops-platform",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "2048",
+  "memory": "4096",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "gateway",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/aegisops-backend:latest",
+      "command": ["uvicorn", "services.gateway.main:app", "--host", "0.0.0.0", "--port", "8000"],
+      "portMappings": [{"containerPort": 8000, "protocol": "tcp"}],
+      "essential": true,
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3
+      }
+    },
+    {
+      "name": "agent-runtime",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/aegisops-backend:latest",
+      "command": ["uvicorn", "services.agent_runtime.main:app", "--host", "0.0.0.0", "--port", "8001"],
+      "portMappings": [{"containerPort": 8001, "protocol": "tcp"}],
+      "essential": true
+    },
+    {
+      "name": "ingestion",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/aegisops-backend:latest",
+      "command": ["uvicorn", "services.ingestion.main:app", "--host", "0.0.0.0", "--port", "8002"],
+      "portMappings": [{"containerPort": 8002, "protocol": "tcp"}],
+      "essential": true
+    },
+    {
+      "name": "voice",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/aegisops-backend:latest",
+      "command": ["uvicorn", "services.voice.main:app", "--host", "0.0.0.0", "--port", "8003"],
+      "portMappings": [{"containerPort": 8003, "protocol": "tcp"}],
+      "essential": true
+    },
+    {
+      "name": "web",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/aegisops-web:latest",
+      "portMappings": [{"containerPort": 3000, "protocol": "tcp"}],
+      "essential": true
+    }
+  ]
+}
