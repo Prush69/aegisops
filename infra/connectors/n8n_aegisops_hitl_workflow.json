@@ -1,0 +1,44 @@
+{
+  "name": "AegisOps Enterprise Invoice & HITL Pipeline",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [240, 300],
+      "parameters": { "path": "aegisops-invoice-in", "httpMethod": "POST" }
+    },
+    {
+      "id": "2",
+      "name": "AegisOps OCR Extract",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [480, 300],
+      "parameters": {
+        "url": "http://ingestion:8002/v1/ocr/extract",
+        "method": "POST",
+        "sendHeaders": true
+      }
+    },
+    {
+      "id": "3",
+      "name": "Needs HITL?",
+      "type": "n8n-nodes-base.if",
+      "position": [720, 300],
+      "parameters": {
+        "conditions": { "boolean": [{ "value1": "={{$json.needs_hitl}}", "value2": true }] }
+      }
+    },
+    {
+      "id": "4",
+      "name": "Notify Slack Ops",
+      "type": "n8n-nodes-base.slack",
+      "position": [960, 200],
+      "parameters": { "channel": "#aegisops-hitl", "text": "Review required for {{$json.doc_id}}" }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "AegisOps OCR Extract", "type": "main", "index": 0 }]] },
+    "AegisOps OCR Extract": { "main": [[{ "node": "Needs HITL?", "type": "main", "index": 0 }]] },
+    "Needs HITL?": { "main": [[{ "node": "Notify Slack Ops", "type": "main", "index": 0 }], []] }
+  }
+}

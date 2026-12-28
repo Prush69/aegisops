@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw_aegisops
+    tables:
+      - name: invoices
+
+models:
+  - name: stg_invoices
+    columns:
+      - name: invoice_id
+        tests: [unique, not_null]
+      - name: tenant_id
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ["paid", "pending", "overdue", "refunded"]
+  - name: fct_tenant_revenue
+    columns:
+      - name: tenant_id
+        tests: [not_null]

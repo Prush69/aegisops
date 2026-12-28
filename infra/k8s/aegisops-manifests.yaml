@@ -1,0 +1,134 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegisops-config
+data:
+  AEGISOPS_GATEWAY_URL: "http://aegisops-gateway:8000"
+  QDRANT_URL: "http://qdrant:6333"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegisops-gateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aegisops-gateway
+  template:
+    metadata:
+      labels:
+        app: aegisops-gateway
+    spec:
+      containers:
+        - name: gateway
+          image: aegisops-backend:latest
+          command: ["uvicorn", "services.gateway.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: aegisops-config
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aegisops-gateway
+spec:
+  selector:
+    app: aegisops-gateway
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegisops-agent-runtime
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aegisops-agent-runtime
+  template:
+    metadata:
+      labels:
+        app: aegisops-agent-runtime
+    spec:
+      containers:
+        - name: agent-runtime
+          image: aegisops-backend:latest
+          command: ["uvicorn", "services.agent_runtime.main:app", "--host", "0.0.0.0", "--port", "8001"]
+          ports:
+            - containerPort: 8001
+          envFrom:
+            - configMapRef:
+                name: aegisops-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegisops-ingestion
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aegisops-ingestion
+  template:
+    metadata:
+      labels:
+        app: aegisops-ingestion
+    spec:
+      containers:
+        - name: ingestion
+          image: aegisops-backend:latest
+          command: ["uvicorn", "services.ingestion.main:app", "--host", "0.0.0.0", "--port", "8002"]
+          ports:
+            - containerPort: 8002
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegisops-voice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aegisops-voice
+  template:
+    metadata:
+      labels:
+        app: aegisops-voice
+    spec:
+      containers:
+        - name: voice
+          image: aegisops-backend:latest
+          command: ["uvicorn", "services.voice.main:app", "--host", "0.0.0.0", "--port", "8003"]
+          ports:
+            - containerPort: 8003
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegisops-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aegisops-web
+  template:
+    metadata:
+      labels:
+        app: aegisops-web
+    spec:
+      containers:
+        - name: web
+          image: aegisops-web:latest
+          ports:
+            - containerPort: 3000
